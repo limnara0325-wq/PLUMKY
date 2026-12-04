@@ -384,6 +384,11 @@ function initProductModelVideo(sectionName) {
   const controls = layout?.querySelector(`.${sectionName}-slider-reveal`);
   if (!model || !video || !controls) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const autoPlayback = window.matchMedia("(max-width: 1024px), (hover: none)");
+  let inView = false;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
   let hovered = false;
   let interacting = false;
   let releaseTimer = null;
@@ -391,7 +396,7 @@ function initProductModelVideo(sectionName) {
 
   // 호버·조작 상태에 따라 영상을 재생하거나 정지하고 기본 사진을 복원합니다.
   function updateModelVideo() {
-    if ((hovered || interacting) && !completed && !reducedMotion.matches && !document.hidden) {
+    if ((hovered || interacting || (autoPlayback.matches && inView)) && !completed && !reducedMotion.matches && !document.hidden) {
       const playback = video.play();
       playback?.catch(() => model.classList.remove("is-video-playing"));
     } else {
@@ -402,7 +407,7 @@ function initProductModelVideo(sectionName) {
 
   // 실제 영상 프레임이 준비된 경우에만 사진 위로 부드럽게 표시합니다.
   function showPlayingVideo() {
-    if ((hovered || interacting) && !completed && !reducedMotion.matches && !document.hidden) {
+    if ((hovered || interacting || (autoPlayback.matches && inView)) && !completed && !reducedMotion.matches && !document.hidden) {
       model.classList.add("is-video-playing");
     } else {
       video.pause();
@@ -481,18 +486,35 @@ function initProductModelVideo(sectionName) {
   window.addEventListener("pointerup", endModelInteraction);
   window.addEventListener("pointercancel", resetModelVideo);
   window.addEventListener("blur", resetModelVideo);
-  document.addEventListener("visibilitychange", resetModelVideo);
-  reducedMotion.addEventListener("change", resetModelVideo);
+  // 탭 복귀와 반응형 전환 시 터치 없이 현재 화면의 영상을 재생합니다.
+  function resumeVisibleModelVideo() {
+    resetModelVideo();
+    updateModelVideo();
+  }
+
+  document.addEventListener("visibilitychange", resumeVisibleModelVideo);
+  window.addEventListener("pageshow", resumeVisibleModelVideo);
+  autoPlayback.addEventListener("change", resumeVisibleModelVideo);
+  reducedMotion.addEventListener("change", resumeVisibleModelVideo);
   video.addEventListener("playing", showPlayingVideo);
   video.addEventListener("ended", finishModelVideo);
   video.addEventListener("loadedmetadata", endModelInteraction);
+  video.addEventListener("loadeddata", updateModelVideo);
   video.addEventListener("error", resetModelVideo);
   if ("IntersectionObserver" in window) {
-    // 해당 제품 섹션이 화면에서 완전히 사라지면 백그라운드 재생을 멈춥니다.
+    // 반응형에서는 모델이 보이면 자동 재생하고 화면을 벗어나면 다음 재생을 준비합니다.
     const observer = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) resetModelVideo();
+      inView = entries[0].isIntersecting;
+      if (!inView) {
+        resetModelVideo();
+        completed = false;
+        video.currentTime = 0;
+      } else updateModelVideo();
     });
-    observer.observe(layout);
+    observer.observe(model);
+  } else {
+    inView = true;
+    updateModelVideo();
   }
 }
 

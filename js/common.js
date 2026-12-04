@@ -1,5 +1,45 @@
 "use strict";
 
+// 공통 배경 영상 자동 재생
+// 배경 영상은 음소거·인라인 재생으로 준비하고 화면 진입과 탭 복귀 시 재생합니다.
+function initBackgroundVideoAutoplay() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("video[autoplay]").forEach((video) => {
+    let inView = !("IntersectionObserver" in window);
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+
+    // 화면에 보이는 배경 영상만 재생하고 브라우저의 재생 제한은 조용히 처리합니다.
+    function updatePlayback() {
+      if (!inView || document.hidden || reducedMotion.matches) {
+        video.pause();
+        return;
+      }
+      const playback = video.play();
+      playback?.catch(() => {});
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        updatePlayback();
+      });
+      observer.observe(video);
+    }
+    video.addEventListener("loadeddata", updatePlayback);
+    video.addEventListener("canplay", updatePlayback);
+    document.addEventListener("visibilitychange", updatePlayback);
+    window.addEventListener("pageshow", updatePlayback);
+    reducedMotion.addEventListener("change", updatePlayback);
+    updatePlayback();
+  });
+}
+
+initBackgroundVideoAutoplay();
+
 // 공통 헤더
 // 공통 헤더의 드롭다운과 장바구니·전체 메뉴를 초기화합니다.
 function initCommonHeader() {
