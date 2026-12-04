@@ -207,6 +207,28 @@ body.common-header-dialog-open {
 }
 
 /* 헤더 전체 메뉴 */
+/* 헤더 햄버거 메뉴 반투명 배경 */
+.common-header-dialog.common-header-side-menu,
+.header-dialog.header-side-menu {
+  color: var(--color-white);
+  background: transparent;
+  background: color-mix(in srgb, var(--color-text) 65%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+/* 햄버거 메뉴 바깥 화면은 밝기를 유지합니다. */
+.common-header-dialog.common-header-side-menu::backdrop,
+.header-dialog.header-side-menu::backdrop {
+  background: transparent;
+}
+
+/* 햄버거 메뉴 글씨와 도구 아이콘 */
+.common-header-dialog.common-header-side-menu :is(a, button, summary),
+.header-dialog.header-side-menu :is(a, button, summary) {
+  color: var(--color-white);
+}
+
 .common-header-side-menu {
   width: 16rem;
   height: 100vh;
