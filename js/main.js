@@ -389,6 +389,11 @@ function initProductModelVideo(sectionName) {
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+  video.preload = "auto";
+  let playbackPending = false;
   let hovered = false;
   let interacting = false;
   let releaseTimer = null;
@@ -397,8 +402,19 @@ function initProductModelVideo(sectionName) {
   // 호버·조작 상태에 따라 영상을 재생하거나 정지하고 기본 사진을 복원합니다.
   function updateModelVideo() {
     if ((hovered || interacting || (autoPlayback.matches && inView)) && !completed && !reducedMotion.matches && !document.hidden) {
+      if (autoPlayback.matches) model.classList.add("is-video-playing");
+      if (playbackPending || !video.paused) return;
+      video.muted = true;
+      playbackPending = true;
       const playback = video.play();
-      playback?.catch(() => model.classList.remove("is-video-playing"));
+      Promise.resolve(playback).then(() => {
+        playbackPending = false;
+        delete video.dataset.autoplayError;
+      }).catch((error) => {
+        playbackPending = false;
+        video.dataset.autoplayError = error.name;
+        if (!autoPlayback.matches) model.classList.remove("is-video-playing");
+      });
     } else {
       model.classList.remove("is-video-playing");
       video.pause();
@@ -489,6 +505,7 @@ function initProductModelVideo(sectionName) {
   // 탭 복귀와 반응형 전환 시 터치 없이 현재 화면의 영상을 재생합니다.
   function resumeVisibleModelVideo() {
     resetModelVideo();
+    video.autoplay = autoPlayback.matches;
     updateModelVideo();
   }
 
@@ -500,7 +517,12 @@ function initProductModelVideo(sectionName) {
   video.addEventListener("ended", finishModelVideo);
   video.addEventListener("loadedmetadata", endModelInteraction);
   video.addEventListener("loadeddata", updateModelVideo);
+  video.addEventListener("canplay", updateModelVideo);
+  document.addEventListener("touchstart", updateModelVideo, { passive: true });
+  document.addEventListener("pointerdown", updateModelVideo, { passive: true });
+  window.addEventListener("scroll", updateModelVideo, { passive: true });
   video.addEventListener("error", resetModelVideo);
+  video.autoplay = autoPlayback.matches;
   if ("IntersectionObserver" in window) {
     // 반응형에서는 모델이 보이면 자동 재생하고 화면을 벗어나면 다음 재생을 준비합니다.
     const observer = new IntersectionObserver((entries) => {

@@ -5,21 +5,41 @@
 function initBackgroundVideoAutoplay() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll("video[autoplay]").forEach((video) => {
-    let inView = !("IntersectionObserver" in window);
+    const rect = video.getBoundingClientRect();
+    let inView = rect.bottom > 0 && rect.top < window.innerHeight;
+    let pending = false;
+    let retryTimer = null;
+    let retryCount = 0;
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.preload = "auto";
 
     // 화면에 보이는 배경 영상만 재생하고 브라우저의 재생 제한은 조용히 처리합니다.
     function updatePlayback() {
       if (!inView || document.hidden || reducedMotion.matches) {
+        window.clearTimeout(retryTimer);
         video.pause();
         return;
       }
+      if (pending || !video.paused) return;
+      video.muted = true;
+      pending = true;
       const playback = video.play();
-      playback?.catch(() => {});
+      Promise.resolve(playback).then(() => {
+        pending = false;
+        retryCount = 0;
+        delete video.dataset.autoplayError;
+      }).catch((error) => {
+        pending = false;
+        video.dataset.autoplayError = error.name;
+        if (retryCount++ < 3 && inView && !document.hidden) {
+          retryTimer = window.setTimeout(updatePlayback, 500);
+        }
+      });
     }
 
     if ("IntersectionObserver" in window) {
@@ -31,6 +51,10 @@ function initBackgroundVideoAutoplay() {
     }
     video.addEventListener("loadeddata", updatePlayback);
     video.addEventListener("canplay", updatePlayback);
+    // 앱 브라우저에서 첫 재생이 제한되면 페이지의 일반 터치·스크롤에서도 재시도합니다.
+    document.addEventListener("touchstart", updatePlayback, { passive: true });
+    document.addEventListener("pointerdown", updatePlayback, { passive: true });
+    window.addEventListener("scroll", updatePlayback, { passive: true });
     document.addEventListener("visibilitychange", updatePlayback);
     window.addEventListener("pageshow", updatePlayback);
     reducedMotion.addEventListener("change", updatePlayback);
