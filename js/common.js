@@ -10,6 +10,8 @@ function initBackgroundVideoAutoplay() {
     let pending = false;
     let retryTimer = null;
     let retryCount = 0;
+    let startupTimer = null;
+    let startupAttempts = 0;
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
@@ -17,6 +19,7 @@ function initBackgroundVideoAutoplay() {
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.preload = "auto";
+    if (video.networkState === 0) video.load();
 
     // 화면에 보이는 배경 영상만 재생하고 브라우저의 재생 제한은 조용히 처리합니다.
     function updatePlayback() {
@@ -42,6 +45,24 @@ function initBackgroundVideoAutoplay() {
       });
     }
 
+    // 첫 로딩과 시작화면 종료 후에는 짧은 시간 동안 재생 상태를 다시 확인합니다.
+    function checkStartupPlayback() {
+      window.clearTimeout(startupTimer);
+      const bounds = video.getBoundingClientRect();
+      inView = bounds.bottom > 0 && bounds.top < window.innerHeight;
+      updatePlayback();
+      if (startupAttempts++ < 15 && !document.hidden && !reducedMotion.matches) {
+        startupTimer = window.setTimeout(checkStartupPlayback, 1000);
+      }
+    }
+
+    // 앱 화면 진입이나 인트로 종료 시 첫 재생 확인 시간을 새로 시작합니다.
+    function restartStartupPlayback() {
+      startupAttempts = 0;
+      retryCount = 0;
+      checkStartupPlayback();
+    }
+
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         inView = entries[0].isIntersecting;
@@ -50,15 +71,20 @@ function initBackgroundVideoAutoplay() {
       observer.observe(video);
     }
     video.addEventListener("loadeddata", updatePlayback);
+    video.addEventListener("loadedmetadata", updatePlayback);
     video.addEventListener("canplay", updatePlayback);
     // 앱 브라우저에서 첫 재생이 제한되면 페이지의 일반 터치·스크롤에서도 재시도합니다.
     document.addEventListener("touchstart", updatePlayback, { passive: true });
     document.addEventListener("pointerdown", updatePlayback, { passive: true });
     window.addEventListener("scroll", updatePlayback, { passive: true });
-    document.addEventListener("visibilitychange", updatePlayback);
-    window.addEventListener("pageshow", updatePlayback);
+    document.addEventListener("visibilitychange", restartStartupPlayback);
+    document.addEventListener("plumky:intro-finished", restartStartupPlayback);
+    document.addEventListener("resume", restartStartupPlayback);
+    window.addEventListener("pageshow", restartStartupPlayback);
+    window.addEventListener("load", restartStartupPlayback);
+    window.addEventListener("focus", restartStartupPlayback);
     reducedMotion.addEventListener("change", updatePlayback);
-    updatePlayback();
+    restartStartupPlayback();
   });
 }
 

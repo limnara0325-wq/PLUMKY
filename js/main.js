@@ -260,6 +260,7 @@ function initMainIntro() {
     disposeSymbol();
     intro.hidden = true;
     document.documentElement.classList.remove("is-intro-active");
+    document.dispatchEvent(new Event("plumky:intro-finished"));
     content.forEach((element, index) => { element.inert = inertBefore[index]; });
     intro.removeEventListener("animationend", handleIntroEnd);
     reducedMotion.removeEventListener("change", finishMainIntro);
@@ -510,7 +511,11 @@ function initProductModelVideo(sectionName) {
   }
 
   document.addEventListener("visibilitychange", resumeVisibleModelVideo);
+  document.addEventListener("plumky:intro-finished", resumeVisibleModelVideo);
+  document.addEventListener("resume", resumeVisibleModelVideo);
   window.addEventListener("pageshow", resumeVisibleModelVideo);
+  window.addEventListener("load", updateModelVideo);
+  window.addEventListener("focus", updateModelVideo);
   autoPlayback.addEventListener("change", resumeVisibleModelVideo);
   reducedMotion.addEventListener("change", resumeVisibleModelVideo);
   video.addEventListener("playing", showPlayingVideo);
