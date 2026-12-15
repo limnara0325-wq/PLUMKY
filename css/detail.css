@@ -137,3 +137,20 @@
 @media (prefers-reduced-motion: reduce) {
   .detail-page *, .detail-page *::before, .detail-page *::after { scroll-behavior: auto; transition: none; animation: none; }
 }
+
+/* 상품 필수 정보와 배송·교환 안내 */
+.detail-product-information { padding: clamp(3rem, 9vw, 10rem) 11.4% 5rem; font-family: "Pretendard", sans-serif; font-size: 0.75rem; line-height: 1.85; color: var(--color-primary); user-select: text; -webkit-user-select: text; }
+.detail-product-information h2 { margin-bottom: 1.25rem; color: var(--color-purple-dark); font-size: 1rem; font-weight: 700; text-align: center; }
+.detail-information-list > div { padding: 0.75rem 0; border-top: 1px solid var(--color-background); text-align: center; }
+.detail-information-list dt { margin-bottom: 0.25rem; color: var(--color-text); font-weight: 600; }
+.detail-information-cautions { padding-left: 1.25rem; list-style: decimal; text-align: left; }
+.detail-information-ingredients li + li { margin-top: 0.5rem; }
+.detail-information-ingredients strong { color: var(--color-text); font-weight: 600; }
+.detail-product-information .detail-information-shipping-title { margin-top: 5rem; }
+.detail-information-policy { padding: 0.875rem 0 1.25rem; border-top: 1px solid var(--color-primary); }
+.detail-information-policy h3 { margin-bottom: 0.5rem; color: var(--color-text); font-weight: 600; }
+.detail-information-policy:last-child { border-bottom: 1px solid var(--color-background); }
+/* 상품 필수 정보 태블릿 */
+@media (max-width: 1024px) { .detail-product-information { padding-inline: 7%; } }
+/* 상품 필수 정보 모바일 */
+@media (max-width: 600px) { .detail-product-information { padding: 3rem 1.25rem; font-size: 0.8125rem; } }

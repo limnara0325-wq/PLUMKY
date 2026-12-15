@@ -8,12 +8,12 @@
     <meta name="theme-color" content="#745f77">
     <!-- 상세페이지 공통 스타일과 기능 -->
     <link rel="icon" href="favicon.ico">
-    <link rel="stylesheet" href="css/reset.css?v=20261215-detail-translated">
-    <link rel="stylesheet" href="css/common.css?v=20261215-detail-translated">
-    <link rel="stylesheet" href="css/detail.css?v=20261215-detail-translated">
-    <script src="js/common.js?v=20261215-detail-translated" defer></script>
-    <script src="js/detail.js?v=20261215-detail-translated" defer></script>
-    <script src="js/i18n.js?v=20261215-detail-translated" defer></script>
+    <link rel="stylesheet" href="css/reset.css?v=20261215-detail-info">
+    <link rel="stylesheet" href="css/common.css?v=20261215-detail-info">
+    <link rel="stylesheet" href="css/detail.css?v=20261215-detail-info">
+    <script src="js/common.js?v=20261215-detail-info" defer></script>
+    <script src="js/detail.js?v=20261215-detail-info" defer></script>
+    <script src="js/i18n.js?v=20261215-detail-info" defer></script>
   </head>
   <body class="detail-page">
     <!-- 본문 바로가기 -->
@@ -192,9 +192,66 @@
           <img src="DETAIL/PLUMKEY_detail_sections/17_Closing_Visual.png" alt="YOUR BERRIT, PLUMMY GLAZE TINT. 보랏빛 모델 화보와 플럼빛 틴트." width="860" height="1800" loading="lazy" decoding="async">
         </section>
         <!-- 상품 정보와 배송·교환 안내 -->
-        <section class="detail-section" id="product-information" aria-labelledby="product-information-title">
-          <h2 class="detail-sr-only" id="product-information-title">상품 정보와 배송·교환 안내</h2>
-          <img src="DETAIL/PLUMKEY_detail_sections/18_Product_Information.png" alt="상품 필수 정보. 플러미 글레이즈 틴트 5컬러, 용량 4.5g 가안, 제조·성분 정보 확정 후 기재. 배송비 3,000원 및 30,000원 이상 무료 배송 가안. 자세한 배송 및 교환·반품 안내." width="860" height="2300" loading="lazy" decoding="async">
+        <section class="detail-section detail-product-information" id="product-information" aria-labelledby="product-information-title">
+        <h2 id="product-information-title">상품 필수 정보</h2>
+        <dl class="detail-information-list">
+        <div><dt>제품명</dt><dd>플럼키 플러미 글레이즈 틴트 (PLUMMY GLAZE TINT)</dd></div>
+        <div><dt>컬러명</dt><dd>01 플루 / 02 모비 / 03 베릿 / 04 로지 / 05 피오니</dd></div>
+        <div><dt>내용물의 용량</dt><dd>4.5g (가안)</dd></div>
+        <div><dt>제품 주요 사항</dt><dd>모든 피부 타입 (가안)</dd></div>
+        <div><dt>사용 방법</dt><dd>입술 안쪽부터 적당량을 취해 부드럽게 펴 발라 줍니다.</dd></div>
+        <div><dt>사용기한</dt><dd>제조일로부터 36개월 / 개봉 후 12개월 (가안)</dd></div>
+        <div><dt>제조국</dt><dd>대한민국 (가안)</dd></div>
+        <div><dt>화장품제조업자 및 화장품책임판매업자</dt><dd>확정 후 기재</dd></div>
+        <div><dt>기능성 화장품 심사 및 보고 여부</dt><dd>해당 없음 (가안)</dd></div>
+        <div><dt>품질보증기준</dt><dd>관련 법령 및 소비자분쟁해결기준에 따릅니다.</dd></div>
+        <div><dt>소비자 상담 관련 전화번호</dt><dd>확정 후 기재 / COMMUNITY Q&amp;A</dd></div>
+        <div><dt>사용 시의 주의사항</dt><dd><ol class="detail-information-cautions">
+        <li>사용 시 또는 사용 후 직사광선에 의해 사용 부위에 붉은 반점, 부어오름, 가려움증 등의 이상 증상이나 부작용이 있는 경우 전문의 등과 상담할 것.</li>
+        <li>상처가 있는 부위 등에는 사용을 자제할 것.</li>
+        <li>어린이의 손이 닿지 않는 곳에 보관할 것.</li>
+        <li>직사광선을 피해서 보관할 것.</li>
+        <li>입술 이외의 부위에는 사용하지 않도록 주의할 것.</li>
+        </ol></dd></div>
+        <div><dt>전성분</dt><dd><ul class="detail-information-ingredients">
+        <li><strong>01 PLU 플루</strong><p>제품별 전성분 확정 후 기재</p></li>
+        <li><strong>02 MOUVY 모비</strong><p>제품별 전성분 확정 후 기재</p></li>
+        <li><strong>03 BERRIT 베릿</strong><p>제품별 전성분 확정 후 기재</p></li>
+        <li><strong>04 ROZY 로지</strong><p>제품별 전성분 확정 후 기재</p></li>
+        <li><strong>05 PEONY 피오니</strong><p>제품별 전성분 확정 후 기재</p></li>
+        </ul></dd></div></dl>
+        <!-- 배송 및 교환·반품 안내 -->
+        <h2 class="detail-information-shipping-title">배송 및 교환·반품 안내</h2>
+        <div class="detail-information-policy"><h3>배송 안내</h3>
+        <p>배송 방법 : 택배</p>
+        <p>배송 지역 : 전국</p>
+        <p>배송 비용 : 3,000원 / 30,000원 이상 구매 시 무료 배송 (가안)</p>
+        <p>배송 기간 : 결제 완료 후 영업일 기준 2~5일 (가안)</p>
+        <p>제주 및 도서산간 지역은 추가 배송비가 발생할 수 있습니다.</p>
+        <p>주문량 및 택배사 사정에 따라 배송이 지연될 수 있습니다.</p>
+        </div>
+        <div class="detail-information-policy"><h3>교환 및 반품 안내</h3>
+        <p>상품 수령 후 7일 이내 교환 및 반품을 신청할 수 있습니다.</p>
+        <p>단순 변심으로 인한 교환 및 반품 배송비는 고객 부담입니다.</p>
+        <p>제품 불량 및 오배송으로 인한 교환 및 반품 배송비는 플럼키에서 부담합니다.</p>
+        <p>표시·광고 또는 계약 내용과 다른 상품은 공급받은 날부터 3개월 이내, 해당 사실을 알았거나 알 수 있었던 날부터 30일 이내에 청약철회할 수 있습니다.</p>
+        </div>
+        <div class="detail-information-policy"><h3>교환 및 반품이 제한되는 경우</h3>
+        <p>고객의 책임으로 상품이 훼손된 경우</p>
+        <p>제품 사용으로 상품 가치가 현저하게 감소한 경우</p>
+        <p>시간 경과로 재판매가 어려울 정도로 상품 가치가 현저하게 감소한 경우</p>
+        <p>단, 상품 확인을 위한 단순 포장 개봉이나 제품 하자 및 오배송 등 법령상 청약철회가 인정되는 경우는 제외됩니다.</p>
+        </div>
+        <div class="detail-information-policy"><h3>환불 안내</h3>
+        <p>반품 상품 회수 후 관련 법령에 따라 환불이 진행됩니다.</p>
+        <p>결제 수단에 따라 실제 환불 완료 시점은 달라질 수 있습니다.</p>
+        </div>
+        <div class="detail-information-policy"><h3>고객센터 안내</h3>
+        <p>PLUMKEY CUSTOMER CENTER</p>
+        <p>운영시간 : 평일 10:00 ~ 17:00 (가안)</p>
+        <p>점심시간 : 12:00 ~ 13:00 / 주말 및 공휴일 휴무 (가안)</p>
+        <p>상품 및 주문 관련 문의는 COMMUNITY Q&amp;A를 이용해 주세요.</p>
+        </div>
         </section>
       </div>
       <!-- 고정 구매 정보 -->
