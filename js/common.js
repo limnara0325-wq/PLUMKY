@@ -454,9 +454,10 @@ function initShoppingBag() {
 
   // 같은 상품을 다시 담으면 수량을 늘리고 새 상품은 목록에 추가합니다.
   function addEntry(entry) {
+    const quantity = Number.isSafeInteger(entry.quantity) && entry.quantity > 0 ? entry.quantity : 1;
     const existing = entries.find((item) => item.id === entry.id);
-    if (existing) existing.quantity += 1;
-    else entries.push({ ...entry, quantity: 1 });
+    if (existing) existing.quantity += quantity;
+    else entries.push({ ...entry, quantity });
     saveCart();
   }
 
@@ -491,6 +492,21 @@ function initShoppingBag() {
     });
   }
 
+  // 상세페이지에서 선택한 단일 상품과 수량을 기존 상품과 같은 기준으로 담습니다.
+  function handleDetailProductAdd(event) {
+    const { product, quantity } = event.detail || {};
+    if (!product || typeof product.name !== "string" || typeof product.image !== "string"
+      || !Number.isFinite(product.price) || product.price < 0
+      || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99) return;
+    addEntry({
+      id: `product:${product.image}:${product.price}`,
+      name: product.name,
+      price: product.price,
+      quantity,
+      products: [{ name: product.name, image: product.image, price: product.price }]
+    });
+  }
+
   // 선택한 상품을 삭제하고 다음 조작이 가능한 버튼으로 초점을 옮깁니다.
   function handleRemove(event) {
     const button = event.target.closest("[data-cart-remove]");
@@ -520,6 +536,7 @@ function initShoppingBag() {
 
   document.addEventListener("click", handleProductAdd, true);
   document.addEventListener("plumky:add-to-cart", handleCustomAdd);
+  document.addEventListener("plumky:add-product-to-cart", handleDetailProductAdd);
   list.addEventListener("click", handleRemove);
   buy.addEventListener("click", handleCheckout);
   window.addEventListener("storage", handleStorage);

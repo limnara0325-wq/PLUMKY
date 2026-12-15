@@ -10,11 +10,11 @@
     <link rel="icon" type="image/png" sizes="64x64" href="main_image/favicon.png?v=20261125">
     <!-- SHOP 공통 스타일과 기능 -->
     <link rel="stylesheet" href="css/reset.css?v=20261215-latest">
-    <link rel="stylesheet" href="css/common.css?v=20261215-latest">
+    <link rel="stylesheet" href="css/common.css?v=20261215-detail">
     <link rel="stylesheet" href="css/sub1.css?v=20261215-latest">
     <!-- SHOP Holiday 슬라이더 라이브러리 -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
-    <script src="js/common.js?v=20261215-latest" defer></script>
+    <script src="js/common.js?v=20261215-detail" defer></script>
     <!-- SHOP 전용 기능 -->
     <script src="js/sub1.js?v=20261215-latest" defer></script>
     <!-- 한국어·중국어 간체 언어 전환 -->
@@ -124,9 +124,11 @@
                 <p class="shop-best-english">PLUMMY GLAZE TINT 01 PLU</p>
                 <h4 id="best-plu-title">플러미 글레이즈 틴트 01 플루</h4>
                 <p class="shop-best-description">깊고 매혹적인 플럼빛, 강렬한 존재감.</p>
-                <a class="shop-best-buy" href="./index.html#lips" aria-label="플루 틴트 구매하기">구매하기</a>
+                <a class="shop-best-buy" href="./detail.html?shade=plu" data-glaze-detail aria-label="플루 틴트 구매하기">구매하기</a>
               </div>
-            </article>
+              <!-- 글레이즈 틴트 이미지 상세 링크 -->
+                    <a class="glaze-detail-card-link" href="./detail.html?shade=plu" aria-label="플루 틴트 구매하기 상세보기"></a>
+                  </article>
             <article class="shop-best-card" aria-labelledby="best-mouvy-title">
               <img class="shop-best-image" src="sub1_image/02_2.MOV.jpg" alt="모비 틴트와 어플리케이터" width="2400" height="1792" loading="eager">
               <img class="shop-best-hover" src="sub1_image/02_2.MOV_hover.jpg" alt="" width="1792" height="2400" loading="lazy">
@@ -135,9 +137,11 @@
                 <p class="shop-best-english">PLUMMY GLAZE TINT 02 MOUVY</p>
                 <h4 id="best-mouvy-title">플러미 글레이즈 틴트 02 모비</h4>
                 <p class="shop-best-description">차분하게 스며드는 모브빛의 여운.</p>
-                <a class="shop-best-buy" href="./index.html#lips" aria-label="모비 틴트 구매하기">구매하기</a>
+                <a class="shop-best-buy" href="./detail.html?shade=mouvy" data-glaze-detail aria-label="모비 틴트 구매하기">구매하기</a>
               </div>
-            </article>
+              <!-- 글레이즈 틴트 이미지 상세 링크 -->
+                    <a class="glaze-detail-card-link" href="./detail.html?shade=mouvy" aria-label="모비 틴트 구매하기 상세보기"></a>
+                  </article>
             <article class="shop-best-card" aria-labelledby="best-silver-title">
               <img class="shop-best-image" src="sub1_image/03_1.silver.jpg" alt="실버 메탈 나비 케이스" width="2400" height="1792" loading="eager">
               <img class="shop-best-hover" src="sub1_image/03_1.silver_hover.png" alt="" width="1086" height="1448" loading="lazy">
@@ -279,13 +283,15 @@
               </article>
               <article class="swiper-slide shop-lips-card" aria-labelledby="lips-plu-title">
                 <div class="shop-lips-photo">
+                  <!-- 글레이즈 틴트 상세페이지 연결 -->
+                  <a class="glaze-detail-photo-link" href="./detail.html?shade=plu" aria-label="01 PLU 플루 상세보기"></a>
                   <img src="main_image/02_1.PLU.jpg" alt="플러미 글레이즈 틴트 01 플루" width="2400" height="1792" loading="lazy" draggable="false">
                   <button class="shop-lips-like" type="button" aria-label="플루 틴트 관심상품" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
                   </button>
                 </div>
                 <div class="shop-lips-info">
-                  <h3 id="lips-plu-title">플러미 글레이즈틴트 01 플루</h3>
+                  <h3 id="lips-plu-title"><a href="./detail.html?shade=plu">플러미 글레이즈틴트 01 플루</a></h3>
                   <p class="shop-lips-price"><span class="shop-lips-discount">30%</span> <strong>10,900원</strong> <del>13,900원</del></p>
                   <button class="shop-lips-cart" type="button" data-common-header-dialog="common-header-cart" aria-label="플루 틴트 장바구니 열기" aria-haspopup="dialog" aria-controls="common-header-cart">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg>
@@ -294,13 +300,15 @@
               </article>
               <article class="swiper-slide shop-lips-card" aria-labelledby="lips-mov-title">
                 <div class="shop-lips-photo">
+                  <!-- 글레이즈 틴트 상세페이지 연결 -->
+                  <a class="glaze-detail-photo-link" href="./detail.html?shade=mouvy" aria-label="02 MOUVY 모비 상세보기"></a>
                   <img src="main_image/02_2.MOV.jpg" alt="플러미 글레이즈 틴트 02 모비" width="2400" height="1792" loading="lazy" draggable="false">
                   <button class="shop-lips-like" type="button" aria-label="모비 틴트 관심상품" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
                   </button>
                 </div>
                 <div class="shop-lips-info">
-                  <h3 id="lips-mov-title">플러미 글레이즈틴트 02 모비</h3>
+                  <h3 id="lips-mov-title"><a href="./detail.html?shade=mouvy">플러미 글레이즈틴트 02 모비</a></h3>
                   <p class="shop-lips-price"><span class="shop-lips-discount">30%</span> <strong>10,900원</strong> <del>13,900원</del></p>
                   <button class="shop-lips-cart" type="button" data-common-header-dialog="common-header-cart" aria-label="모비 틴트 장바구니 열기" aria-haspopup="dialog" aria-controls="common-header-cart">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg>
@@ -309,13 +317,15 @@
               </article>
               <article class="swiper-slide shop-lips-card" aria-labelledby="lips-berry-title">
                 <div class="shop-lips-photo">
+                  <!-- 글레이즈 틴트 상세페이지 연결 -->
+                  <a class="glaze-detail-photo-link" href="./detail.html?shade=berrit" aria-label="03 BERRIT 베릿 상세보기"></a>
                   <img src="main_image/02_3.BERRY.jpg" alt="플러미 글레이즈 틴트 03 베리" width="2400" height="1792" loading="lazy" draggable="false">
                   <button class="shop-lips-like" type="button" aria-label="베리 틴트 관심상품" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
                   </button>
                 </div>
                 <div class="shop-lips-info">
-                  <h3 id="lips-berry-title">플러미 글레이즈틴트 03 베리</h3>
+                  <h3 id="lips-berry-title"><a href="./detail.html?shade=berrit">플러미 글레이즈틴트 03 베리</a></h3>
                   <p class="shop-lips-price"><span class="shop-lips-discount">30%</span> <strong>10,900원</strong> <del>13,900원</del></p>
                   <button class="shop-lips-cart" type="button" data-common-header-dialog="common-header-cart" aria-label="베리 틴트 장바구니 열기" aria-haspopup="dialog" aria-controls="common-header-cart">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg>
@@ -324,13 +334,15 @@
               </article>
               <article class="swiper-slide shop-lips-card" aria-labelledby="lips-rosy-title">
                 <div class="shop-lips-photo">
+                  <!-- 글레이즈 틴트 상세페이지 연결 -->
+                  <a class="glaze-detail-photo-link" href="./detail.html?shade=rozy" aria-label="04 ROZY 로지 상세보기"></a>
                   <img src="main_image/02_4.ROSY.jpg" alt="플러미 글레이즈 틴트 04 로지" width="2400" height="1792" loading="lazy" draggable="false">
                   <button class="shop-lips-like" type="button" aria-label="로지 틴트 관심상품" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
                   </button>
                 </div>
                 <div class="shop-lips-info">
-                  <h3 id="lips-rosy-title">플러미 글레이즈틴트 04 로지</h3>
+                  <h3 id="lips-rosy-title"><a href="./detail.html?shade=rozy">플러미 글레이즈틴트 04 로지</a></h3>
                   <p class="shop-lips-price"><span class="shop-lips-discount">30%</span> <strong>10,900원</strong> <del>13,900원</del></p>
                   <button class="shop-lips-cart" type="button" data-common-header-dialog="common-header-cart" aria-label="로지 틴트 장바구니 열기" aria-haspopup="dialog" aria-controls="common-header-cart">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg>
@@ -339,13 +351,15 @@
               </article>
               <article class="swiper-slide shop-lips-card" aria-labelledby="lips-piony-title">
                 <div class="shop-lips-photo">
+                  <!-- 글레이즈 틴트 상세페이지 연결 -->
+                  <a class="glaze-detail-photo-link" href="./detail.html?shade=peony" aria-label="05 PEONY 피오니 상세보기"></a>
                   <img src="main_image/02_5.PIONY.jpg" alt="플러미 글레이즈 틴트 05 피오니" width="2400" height="1792" loading="lazy" draggable="false">
                   <button class="shop-lips-like" type="button" aria-label="피오니 틴트 관심상품" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
                   </button>
                 </div>
                 <div class="shop-lips-info">
-                  <h3 id="lips-piony-title">플러미 글레이즈틴트 05 피오니</h3>
+                  <h3 id="lips-piony-title"><a href="./detail.html?shade=peony">플러미 글레이즈틴트 05 피오니</a></h3>
                   <p class="shop-lips-price"><span class="shop-lips-discount">30%</span> <strong>10,900원</strong> <del>13,900원</del></p>
                   <button class="shop-lips-cart" type="button" data-common-header-dialog="common-header-cart" aria-label="피오니 틴트 장바구니 열기" aria-haspopup="dialog" aria-controls="common-header-cart">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg>

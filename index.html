@@ -39,12 +39,12 @@
     <!-- MAIN 시작화면 배경 미리 불러오기 -->
     <link rel="preload" as="image" href="main_image/intro_bg.png?v=20261126">
     <link rel="stylesheet" href="css/reset.css?v=20261215-latest">
-    <link rel="stylesheet" href="css/common.css?v=20261215-latest">
+    <link rel="stylesheet" href="css/common.css?v=20261215-detail">
     <!-- MAIN 전용 스타일 -->
     <link rel="stylesheet" href="css/main.css?v=20261215-latest">
     <!-- LIPS 제품 슬라이더 라이브러리 -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
-    <script src="js/common.js?v=20261215-latest" defer></script>
+    <script src="js/common.js?v=20261215-detail" defer></script>
     <!-- MAIN 전용 기능 -->
     <script src="js/main.js?v=20261215-latest" defer></script>
     <!-- 한국어·중국어 간체 언어 전환 -->
@@ -170,8 +170,10 @@
                       <p class="lips-product-english">PLUMMY GLAZE TINT 01 PLU</p>
                       <h4 id="lips-plu-title">플러미 글레이즈 틴트 01 플루</h4>
                       <p class="lips-description">깊고 매혹적인 플럼빛, 강렬한 존재감.</p>
-                      <a class="lips-buy" href="./sub1_2.html" aria-label="플루 구매하기">구매하기</a>
+                      <a class="lips-buy" href="./detail.html?shade=plu" data-glaze-detail aria-label="플루 구매하기">구매하기</a>
                     </div>
+                    <!-- 글레이즈 틴트 이미지 상세 링크 -->
+                    <a class="glaze-detail-card-link" href="./detail.html?shade=plu" aria-label="플루 구매하기 상세보기"></a>
                   </article>
                   <article class="swiper-slide lips-card" aria-labelledby="lips-mouvy-title">
                     <img class="lips-product-image" src="main_image/02_2.MOV.jpg" alt="모비 틴트 기본 제품 사진" width="2400" height="1792" loading="lazy" draggable="false">
@@ -181,8 +183,10 @@
                       <p class="lips-product-english">PLUMMY GLAZE TINT 02 MOUVY</p>
                       <h4 id="lips-mouvy-title">플러미 글레이즈 틴트 02 모비</h4>
                       <p class="lips-description">차분하게 스며드는 모브빛의 여운.</p>
-                      <a class="lips-buy" href="./sub1_2.html" aria-label="모비 구매하기">구매하기</a>
+                      <a class="lips-buy" href="./detail.html?shade=mouvy" data-glaze-detail aria-label="모비 구매하기">구매하기</a>
                     </div>
+                    <!-- 글레이즈 틴트 이미지 상세 링크 -->
+                    <a class="glaze-detail-card-link" href="./detail.html?shade=mouvy" aria-label="모비 구매하기 상세보기"></a>
                   </article>
                   <article class="swiper-slide lips-card" aria-labelledby="lips-berrit-title">
                     <img class="lips-product-image" src="main_image/02_3.BERRY.jpg" alt="베리 틴트 기본 제품 사진" width="2400" height="1792" loading="lazy" draggable="false">
@@ -191,8 +195,10 @@
                       <p class="lips-product-english">PLUMMY GLAZE TINT 03 BERRIT</p>
                       <h4 id="lips-berrit-title">플러미 글레이즈 틴트 03 베리</h4>
                       <p class="lips-description">선명한 베리빛으로 완성하는 대담한 무드.</p>
-                      <a class="lips-buy" href="./sub1_2.html" aria-label="베리 구매하기">구매하기</a>
+                      <a class="lips-buy" href="./detail.html?shade=berrit" data-glaze-detail aria-label="베리 구매하기">구매하기</a>
                     </div>
+                    <!-- 글레이즈 틴트 이미지 상세 링크 -->
+                    <a class="glaze-detail-card-link" href="./detail.html?shade=berrit" aria-label="베리 구매하기 상세보기"></a>
                   </article>
                   <article class="swiper-slide lips-card" aria-labelledby="lips-rozy-title">
                     <img class="lips-product-image" src="main_image/02_4.ROSY.jpg" alt="로지 틴트 기본 제품 사진" width="2400" height="1792" loading="lazy" draggable="false">
@@ -201,8 +207,10 @@
                       <p class="lips-product-english">PLUMMY GLAZE TINT 04 ROZY</p>
                       <h4 id="lips-rozy-title">플러미 글레이즈 틴트 04 로지</h4>
                       <p class="lips-description">은은한 로즈빛으로 물드는 특별한 순간.</p>
-                      <a class="lips-buy" href="./sub1_2.html" aria-label="로지 구매하기">구매하기</a>
+                      <a class="lips-buy" href="./detail.html?shade=rozy" data-glaze-detail aria-label="로지 구매하기">구매하기</a>
                     </div>
+                    <!-- 글레이즈 틴트 이미지 상세 링크 -->
+                    <a class="glaze-detail-card-link" href="./detail.html?shade=rozy" aria-label="로지 구매하기 상세보기"></a>
                   </article>
                   <article class="swiper-slide lips-card" aria-labelledby="lips-peony-title">
                     <img class="lips-product-image" src="main_image/02_5.PIONY.jpg" alt="피오니 틴트 기본 제품 사진" width="2400" height="1792" loading="lazy" draggable="false">
@@ -211,8 +219,10 @@
                       <p class="lips-product-english">PLUMMY GLAZE TINT 05 PEONY</p>
                       <h4 id="lips-peony-title">플러미 글레이즈 틴트 05 피오니</h4>
                       <p class="lips-description">부드러운 핑크빛이 남기는 섬세한 분위기.</p>
-                      <a class="lips-buy" href="./sub1_2.html" aria-label="피오니 구매하기">구매하기</a>
+                      <a class="lips-buy" href="./detail.html?shade=peony" data-glaze-detail aria-label="피오니 구매하기">구매하기</a>
                     </div>
+                    <!-- 글레이즈 틴트 이미지 상세 링크 -->
+                    <a class="glaze-detail-card-link" href="./detail.html?shade=peony" aria-label="피오니 구매하기 상세보기"></a>
                   </article>
                 </div>
               </div>

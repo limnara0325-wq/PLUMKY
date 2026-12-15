@@ -950,3 +950,11 @@ body:is(.gallery-page, .community-page, .event-page, .qna-page)
   }
 }
 
+
+/* 글레이즈 틴트 상세페이지 연결 */
+.glaze-detail-photo-link { position: absolute; inset: 0; z-index: 1; }
+.glaze-detail-photo-link:focus-visible { outline: 2px solid var(--color-purple-dark); outline-offset: -4px; }
+:is(.lips-product-photo, .shop-lips-photo):has(.glaze-detail-photo-link) > button { z-index: 2; }
+:is(.lips-card, .shop-best-card):has([data-glaze-detail]) { position: relative; }
+.glaze-detail-card-link { position: absolute; inset: 0; z-index: 1; }
+:is(.lips-card, .shop-best-card) :is(.lips-buy, .shop-best-buy) { position: relative; z-index: 2; }
