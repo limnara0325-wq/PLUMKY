@@ -15,7 +15,7 @@
 .detail-page .site-language-select { background: transparent; border-color: var(--color-background); }
 
 /* 상세 이미지와 고정 구매 정보 배치 */
-.detail-layout { display: grid; grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); align-items: start; gap: clamp(2rem, 5vw, 6rem); padding: 5.5rem 6.25vw 5rem 0.75rem; }
+.detail-layout { display: grid; grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); align-items: start; gap: clamp(2rem, 5vw, 6rem); width: 100%; max-width: 120rem; margin-inline: auto; padding: 5.5rem clamp(1.5rem, 4vw, 4.75rem) 5rem; }
 .detail-gallery { min-width: 0; }
 .detail-section { position: relative; }
 .detail-section > img { width: 100%; height: auto; }
@@ -92,7 +92,7 @@
 
 /* 태블릿 상세페이지 */
 @media (max-width: 1024px) {
-  .detail-layout { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); gap: 1.75rem; padding-inline: 0.75rem 1.5rem; }
+  .detail-layout { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); gap: 1.75rem; padding-inline: 1.5rem; }
   .detail-cover { grid-template-columns: minmax(0, 1fr); }
   .detail-thumbnails { display: none; }
   .detail-purchase { top: 5.5rem; }
