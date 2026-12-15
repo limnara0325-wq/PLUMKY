@@ -181,58 +181,36 @@ function initGlazeTintDetail() {
 initGlazeTintDetail();
 
 // 글레이즈 텍스처 영상
-// 화면에 들어온 영상만 불러오고 모션 줄이기 설정 및 사용자의 재생 선택을 존중합니다.
+// 화면에 들어온 영상만 음소거 재생하며 모션 줄이기 설정을 존중합니다.
 function initDetailTextureVideo() {
   const video = document.querySelector("[data-detail-video]");
-  const toggle = document.querySelector("[data-video-toggle]");
-  if (!video || !toggle) return;
+  if (!video) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let inView = false;
-  let userPaused = false;
-  let userStarted = false;
 
-  // 재생 여부에 맞춰 영상 버튼과 접근성 상태를 갱신합니다.
-  function updateToggle() {
-    const playing = !video.paused;
-    toggle.textContent = playing ? "일시정지" : "재생";
-    toggle.setAttribute("aria-pressed", String(playing));
-    toggle.setAttribute("aria-label", `립 발색 영상 ${playing ? "일시정지" : "재생"}`);
-  }
-
-  // 화면 밖이거나 정지 상태이면 멈추고 허용된 경우 음소거 재생합니다.
+  // 화면 밖이거나 모션 줄이기가 켜져 있으면 영상을 정지합니다.
   function updatePlayback() {
-    if (!inView || document.hidden || userPaused || (reducedMotion.matches && !userStarted)) {
-      video.pause();
-    } else {
+    if (!inView || document.hidden || reducedMotion.matches) video.pause();
+    else {
       video.muted = true;
-      video.play().catch(updateToggle);
+      video.play().catch(() => {});
     }
   }
 
-  // 영상의 화면 진입과 이탈을 반영합니다.
+  // 영상의 화면 진입 여부에 따라 재생 상태를 갱신합니다.
   function handleVisibility(entries) {
     inView = entries[0].isIntersecting;
     updatePlayback();
   }
 
-  // 사용자가 직접 영상을 재생하거나 일시정지합니다.
-  function handleToggle() {
-    userPaused = !video.paused;
-    userStarted = !userPaused;
-    updatePlayback();
-  }
-
-  // 재생 가능한 첫 프레임이 준비되면 시안의 정지 이미지를 영상으로 전환합니다.
+  // 첫 프레임이 준비되면 시안의 정지 이미지 위에 영상을 표시합니다.
   function showVideo() {
     video.classList.add("is-ready");
   }
 
   if ("IntersectionObserver" in window) new IntersectionObserver(handleVisibility, { threshold: 0.1 }).observe(video);
   else inView = true;
-  toggle.addEventListener("click", handleToggle);
   video.addEventListener("loadeddata", showVideo);
-  video.addEventListener("play", updateToggle);
-  video.addEventListener("pause", updateToggle);
   reducedMotion.addEventListener("change", updatePlayback);
   document.addEventListener("visibilitychange", updatePlayback);
   updatePlayback();

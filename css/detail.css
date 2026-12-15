@@ -29,7 +29,6 @@
 /* 글레이즈 텍스처 영상 */
 .detail-texture-video { position: absolute; top: 56.7%; left: 10.1163%; width: 79.6512%; height: 38.5%; object-fit: cover; opacity: 0; }
 .detail-texture-video.is-ready { opacity: 1; }
-.detail-video-toggle { position: absolute; right: 12%; bottom: 6%; min-width: 3rem; min-height: 2rem; padding: 0.25rem 0.625rem; border: 1px solid var(--color-white); color: var(--color-white); background: color-mix(in srgb, var(--color-purple-dark) 65%, transparent); font-family: "Pretendard", sans-serif; font-size: 0.75rem; }
 
 /* 상품 이름과 가격 */
 .detail-purchase { position: sticky; top: 6rem; min-width: 0; font-family: "Pretendard", sans-serif; }
