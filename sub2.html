@@ -8,12 +8,14 @@
     <link rel="icon" href="favicon.ico?v=20261125" sizes="16x16 32x32 48x48 64x64 256x256">
     <link rel="icon" type="image/png" sizes="64x64" href="main_image/favicon.png?v=20261125">
     <!-- SUB2 공통 및 전용 스타일 -->
-    <link rel="stylesheet" href="css/reset.css?v=20261126-assets-fix1">
-    <link rel="stylesheet" href="css/common.css?v=20261201-menu-glass">
-    <link rel="stylesheet" href="css/sub2.css?v=20261126-assets-fix1">
+    <link rel="stylesheet" href="css/reset.css?v=20261215-latest">
+    <link rel="stylesheet" href="css/common.css?v=20261215-latest">
+    <link rel="stylesheet" href="css/sub2.css?v=20261215-latest">
     <!-- SUB2 공통 및 전용 기능 -->
-    <script src="js/common.js?v=20261204-first-load-fix3" defer></script>
-    <script src="js/sub2.js?v=20261126-assets-fix1" defer></script>
+    <script src="js/common.js?v=20261215-latest" defer></script>
+    <script src="js/sub2.js?v=20261215-latest" defer></script>
+    <!-- 한국어·중국어 간체 언어 전환 -->
+    <script src="js/i18n.js?v=20261215-latest" defer></script>
   </head>
   <body class="sub2-page">
     <!-- 헤더 아이콘 -->
@@ -70,6 +72,11 @@
       </a>
 
       <div class="common-header-tools">
+        <!-- 언어 선택 -->
+        <select class="site-language-select" data-language-select aria-label="언어 선택">
+          <option value="ko" lang="ko" translate="no">한국어</option>
+          <option value="zh-CN" lang="zh-CN" translate="no">简体中文</option>
+        </select>
         <a class="common-header-account" href="#login">Login/Join</a>
         <span class="common-header-icon-button" aria-hidden="true">
           <svg class="common-header-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
@@ -94,9 +101,8 @@
           <h1 class="custom-hero-title" id="custom-hero-title">
             <img src="sub2_image/01.text2.png" alt="MADE TO BE YOURS" width="840" height="67" fetchpriority="high">
           </h1>
-          <p class="custom-hero-description">
-            <img src="sub2_image/01.text%20(1).png" alt="원하는 컬러와 디자인을 조합해 나만의 오브제를 완성하다" width="443" height="18">
-          </p>
+          <!-- CUSTOM 영상 배너 번역 가능한 소개 문구 -->
+          <p class="custom-hero-description">원하는 컬러와 디자인을 조합해 나만의 오브제를 완성하다</p>
         </div>
       </section>
       <!-- CUSTOMIZE 상품 조합 -->

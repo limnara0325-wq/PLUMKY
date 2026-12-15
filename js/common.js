@@ -470,7 +470,9 @@ function initShoppingBag() {
     const priceText = card.querySelector("strong");
     if (!image || !heading || !priceText) return;
     const price = Number(priceText.textContent.replace(/[^0-9]/g, ""));
-    const product = { name: image.alt || heading.textContent.trim(), image: image.getAttribute("src"), price };
+    const productName = window.PlumkyI18n?.getOriginal(image, "alt") || image.alt
+      || heading.textContent.trim();
+    const product = { name: productName, image: image.getAttribute("src"), price };
     addEntry({ id: `product:${product.image}:${price}`, name: product.name, price, products: [product] });
   }
 

@@ -89,15 +89,15 @@
   top: 47.395833%;
   left: 5.208333%;
   width: 21.822917%;
+  font-family: "Pretendard", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(0.75rem, 1.041667vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+  word-break: keep-all;
 }
 
-.brand-hero-description img,
 .brand-hero-word {
   height: auto;
-}
-
-.brand-hero-description img {
-  width: 100%;
 }
 
 .brand-hero-word {
@@ -350,6 +350,7 @@
   .brand-hero-description {
     top: 43%;
     width: 40%;
+    font-size: clamp(0.875rem, 1.953125vw, 1.25rem);
   }
 
   .brand-hero-beyond {
@@ -392,6 +393,7 @@
     left: 6%;
     width: 88%;
     max-width: 26.1875rem;
+    font-size: clamp(0.875rem, 3.5vw, 1.25rem);
   }
 
   .brand-hero-beyond {

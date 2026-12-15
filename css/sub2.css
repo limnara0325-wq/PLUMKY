@@ -593,6 +593,13 @@
 
 .custom-hero-description {
   width: 50.113122%;
+  color: var(--color-white);
+  font-family: "Pretendard", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(0.75rem, 0.9375vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: right;
+  word-break: keep-all;
 }
 
 .custom-hero-copy img {

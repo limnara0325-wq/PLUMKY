@@ -663,14 +663,10 @@ html[data-intro-preview="true"] .main-intro {
 }
 
 .case-model-video {
-  /* 원본 영상의 좌우 검은 여백을 제외한 중앙 37.5%만 모델 영역에 채웁니다. */
-  right: auto;
-  left: 50%;
-  width: 266.666667%;
-  max-width: none;
+  /* 새 세로형 모델 영상을 프레임에 맞춰 채웁니다. */
   opacity: 0;
   filter: blur(0.7px);
-  transform: translateX(-50%) scale(1.015);
+  transform: scale(1.015);
   pointer-events: none;
   transition: opacity 350ms ease;
 }
@@ -1214,6 +1210,26 @@ html[data-intro-preview="true"] .main-intro {
   width: min(100%, 40.125rem);
   height: auto;
   margin-inline: auto;
+}
+
+/* HOLIDAY EDITION 영문 이미지와 번역 가능한 소개 문구 */
+.holiday-intro-heading {
+  aspect-ratio: 642 / 34;
+  overflow: hidden;
+}
+
+.holiday-intro-heading img {
+  width: 100%;
+  height: auto;
+}
+
+.holiday-intro-description {
+  margin-top: 1rem;
+  padding-inline: 0.5rem;
+  font-family: "Pretendard", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(0.625rem, 1.7vw, 0.875rem);
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 /* HOLIDAY EDITION 소개·제품·구매 버튼 스크롤 애니메이션 */

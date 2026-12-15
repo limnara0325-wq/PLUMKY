@@ -1,5 +1,25 @@
 "use strict";
 
+// EVENT 한국어·중국어 배너 이미지
+// 현재 언어와 언어 변경 이벤트에 맞춰 네 이벤트의 배너 이미지를 전환합니다.
+function initEventLanguageImages() {
+  const images = document.querySelectorAll(".event-card-image[data-src-ko][data-src-zh]");
+
+  // 중국어에서는 중국어 배너를 표시하고 한국어에서는 기존 배너를 복원합니다.
+  function updateEventImages() {
+    const chinese = document.documentElement.lang === "zh-CN";
+    images.forEach((image) => {
+      const source = chinese ? image.dataset.srcZh : image.dataset.srcKo;
+      if (image.getAttribute("src") !== source) image.setAttribute("src", source);
+    });
+  }
+
+  document.addEventListener("plumky:languagechange", updateEventImages);
+  updateEventImages();
+}
+
+initEventLanguageImages();
+
 // SUB4_3 텍스트와 이미지 스크롤 등장 애니메이션
 // 메인 배너 배경 이미지를 제외한 콘텐츠를 화면 진입 시 한 번씩 아래에서 위로 표시합니다.
 function initEventReveal() {

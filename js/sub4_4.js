@@ -144,7 +144,11 @@ function initQnaBoard() {
     const form = new FormData(search);
     const field = form.get("field");
     const keyword = String(form.get("keyword") || "").trim().toLocaleLowerCase("ko");
-    filtered = inquiries.filter((inquiry) => inquiry[field].toLocaleLowerCase("ko").includes(keyword));
+    filtered = inquiries.filter((inquiry) => {
+      const original = inquiry[field];
+      const translated = window.PlumkyI18n?.translate(original) || original;
+      return [original, translated].some((value) => value.toLocaleLowerCase().includes(keyword));
+    });
     currentPage = 1;
     renderBoard(true);
   }

@@ -23,6 +23,73 @@ body {
   color: var(--color-text);
 }
 
+/* 언어 선택 */
+.site-language-select {
+  flex-shrink: 0;
+  width: 6rem;
+  min-height: 2rem;
+  margin-right: 0.5rem;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid color-mix(in srgb, currentColor 65%, transparent);
+  border-radius: 0.25rem;
+  color: inherit;
+  background: color-mix(in srgb, var(--color-purple-dark) 45%, transparent);
+  font-family: "Pretendard", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.site-language-select option {
+  color: var(--color-text);
+  background: var(--color-white);
+}
+
+.site-language-select:focus-visible {
+  outline: 2px solid var(--color-purple-light);
+  outline-offset: 3px;
+}
+
+/* 중국어 본문 줄바꿈 */
+html:lang(zh-CN) body {
+  font-family: "Playfair Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-break: auto;
+  word-break: normal;
+}
+
+html:lang(zh-CN) :is(p, address, summary, td, .shopping-bag-name) {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 언어 선택 태블릿 */
+@media (max-width: 1024px) {
+  .common-header:has(.site-language-select) {
+    grid-template-columns: auto 1fr;
+  }
+
+  .common-header:has(.site-language-select) .common-header-logo {
+    grid-column: 1;
+  }
+
+  .common-header:has(.site-language-select) .common-header-tools {
+    grid-column: 2;
+  }
+}
+
+/* 언어 선택 모바일 */
+@media (max-width: 600px) {
+  .site-language-select {
+    width: 5.25rem;
+    min-height: 2.75rem;
+    margin-right: 0.25rem;
+  }
+
+  .site-header .header-tools .header-icon-button {
+    width: 2rem;
+  }
+}
+
 /* 헤더 */
 .common-header-icon-definitions {
   position: absolute;

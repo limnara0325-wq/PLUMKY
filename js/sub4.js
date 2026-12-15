@@ -23,11 +23,11 @@ function initStyleGallery() {
     const card = cards[currentIndex];
     const image = card.querySelector("img");
     dialogImage.src = image.getAttribute("src");
-    dialogImage.alt = image.alt;
+    dialogImage.alt = window.PlumkyI18n?.getOriginal(image, "alt") || image.alt;
     dialogImage.width = Number(image.getAttribute("width"));
     dialogImage.height = Number(image.getAttribute("height"));
     dialogCategory.textContent = card.dataset.category;
-    dialogTitle.textContent = card.querySelector("h3").textContent;
+    dialogTitle.textContent = window.PlumkyI18n?.getOriginal(card.querySelector("h3")) || card.querySelector("h3").textContent;
     dialogDescription.textContent = card.dataset.description;
     dialogLink.href = card.dataset.shop;
     dialogLink.textContent = `${card.dataset.category} 컬렉션 보기`;
